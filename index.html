@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Studio Workflow Trees</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Light by default: soft grey field, white rounded cards, curved coloured wiring measured from the real boxes.
+   Dark keeps the Apostle feel: black, stars, glowing wires. */
+:root{--bg:#f3f4f7;--surface:#fff;--text:#14161c;--dim:#545a66;--faint:#8a909c;--line:#e3e6ec;--line2:#cfd4dc;
+--shadow:0 1px 2px rgba(20,22,28,.04),0 6px 18px rgba(20,22,28,.06);
+--tp:#0b8fb3;--up:#e0384a;--audio:#6a5ae0;--script:#c47d00;--media:#3c9620;--channel:#b03fc4;--glow:0;
+--ui:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light}
+:root[data-theme=dark]{--bg:#000;--surface:rgba(14,16,22,.92);--text:#fff;--dim:rgba(255,255,255,.72);--faint:rgba(255,255,255,.45);--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.26);
+--shadow:none;--tp:#00e5ff;--up:#ff3b55;--audio:#8f7dff;--script:#ffb23d;--media:#a3ff5c;--channel:#f08cff;--glow:1;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.5 var(--ui);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:clip;transition:background .25s,color .25s}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0;transition:opacity .3s}
+:root[data-theme=dark] #stars{opacity:1}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:calc(12px + env(safe-area-inset-top,0px)) max(22px,env(safe-area-inset-right,0px)) 12px max(22px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.mark{font-weight:700;letter-spacing:.28em;text-transform:uppercase;font-size:14px;margin:0 6px 0 0}
+.seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:var(--shadow)}
+.seg button{height:32px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:500;color:var(--dim);transition:background .2s,color .2s}
+.seg button:hover{color:var(--text)}
+.seg.ch button[aria-selected=true]{background:var(--acc);color:#fff}
+:root[data-theme=dark] .seg.ch button[aria-selected=true]{color:#000}
+.seg.ty button[aria-selected=true]{background:color-mix(in srgb,var(--acc) 14%,var(--surface));color:var(--text)}
+.right{display:flex;gap:6px;margin-left:auto;align-items:center;flex-wrap:wrap}
+.pill{height:34px;min-width:48px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--surface);font:600 12px var(--mono);transition:border-color .16s,background .16s,color .16s}
+.pill:hover{border-color:var(--text)}
+.pill[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.sep{width:1px;height:22px;background:var(--line2);margin:0 4px}
+main{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:40px max(22px,env(safe-area-inset-right,0px)) calc(56px + env(safe-area-inset-bottom,0px)) max(22px,env(safe-area-inset-left,0px))}
+#wires{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible}
+#wires path{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:opacity .25s}
+#wires circle{transition:opacity .25s}
+#wires .gl{filter:drop-shadow(0 0 calc(var(--glow)*5px) currentColor)}
+.off{opacity:.18}
+.box{position:relative;z-index:1;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);transition:opacity .25s,border-color .25s,box-shadow .25s}
+.root{width:min(440px,100%);margin:0 auto;padding:18px 22px 16px;text-align:center;border:2px solid var(--acc);border-radius:18px;box-shadow:var(--shadow),0 0 calc(var(--glow)*26px) color-mix(in srgb,var(--acc) 40%,transparent)}
+.root .chn{font-size:13px;font-weight:600;color:var(--acc);margin:0}
+.root h1{font-size:clamp(26px,3vw,34px);line-height:1.1;margin:2px 0 4px;font-weight:700;letter-spacing:-.015em}
+.root p.n{margin:0;color:var(--dim)}
+.root .rown{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--dim);display:flex;gap:8px;justify-content:center;align-items:center}
+.who{min-height:22px;text-align:center;margin:10px 0 0;font-size:14px;color:var(--dim)}
+.who b{font-family:var(--mono)}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:56px}
+.br{padding:12px 16px;border-color:color-mix(in srgb,var(--c) 45%,var(--line));background:color-mix(in srgb,var(--c) 9%,var(--surface));display:flex;justify-content:space-between;align-items:center;gap:10px}
+:root[data-theme=dark] .br{box-shadow:0 0 22px color-mix(in srgb,var(--c) 30%,transparent)}
+.br h2{margin:0;font-size:16px;font-weight:700;color:var(--c);letter-spacing:.02em}
+.own{font:600 12px var(--mono);border-radius:999px;padding:2px 8px;white-space:nowrap;background:color-mix(in srgb,var(--text) 7%,transparent);color:var(--text)}
+.br .own{background:var(--c);color:#fff}
+:root[data-theme=dark] .br .own{color:#000}
+.leaves{margin:14px 0 0 44px;display:grid;gap:12px}
+.lf{padding:11px 14px 12px}
+.lf .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.lf h3{margin:0;font-size:15px;font-weight:600;line-height:1.3}
+.lf p{margin:3px 0 0;font-size:14px;color:var(--dim);line-height:1.45}
+.step{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;margin-right:8px;font:600 11px var(--mono);background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c);vertical-align:1px}
+.item{display:grid;gap:8px}
+.ideas{display:grid;gap:6px;margin-left:34px;transition:opacity .25s}
+.idea{position:relative;z-index:1;border:1.5px dashed color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 5%,var(--bg));border-radius:10px;padding:5px 10px;font-size:13.5px;line-height:1.35}
+.idea b{font-weight:600}
+.idea span{display:block;color:var(--dim);font-size:13px}
+.lg{display:inline-flex;align-items:center;gap:8px;margin:0 10px;font-size:13px;color:var(--dim)}
+.lg i{display:inline-block;width:22px;height:14px;border-radius:5px}
+.k-task{background:var(--surface);border:1px solid var(--line2);box-shadow:var(--shadow)}
+.k-idea{border:1.5px dashed var(--faint)}
+.hit{border-color:var(--c)!important;box-shadow:var(--shadow),0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent)}
+.root.hit{box-shadow:var(--shadow),0 0 0 4px color-mix(in srgb,var(--acc) 20%,transparent)}
+.dim{opacity:.3}
+.enter .box,.enter .idea{animation:up .45s cubic-bezier(.2,.7,.1,1) both;animation-delay:calc(var(--i,0)*25ms)}
+.enter #wires{animation:fade .6s .15s both}
+@keyframes up{from{opacity:0}}
+@keyframes fade{from{opacity:0}}
+@media(max-width:1100px){.cols{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}}
+@media(max-width:760px){.right{margin-left:0}.sep{display:none}}
+@media(max-width:620px){.cols{grid-template-columns:1fr;margin-top:40px}.leaves{margin-left:34px}main{padding-top:24px}}
+@media(prefers-reduced-motion:reduce){.enter .box,.enter #wires{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<header>
+  <p class="mark">Studio</p>
+  <div class="seg ch" role="tablist" id="chTabs"></div>
+  <div class="seg ty" role="tablist" id="typeTabs"></div>
+  <div class="right">
+    <div id="crew" style="display:flex;gap:6px;flex-wrap:wrap" role="group" aria-label="Highlight a crew member"></div>
+    <span class="sep"></span>
+    <button class="pill" id="theme" aria-label="Switch light or dark">Dark</button>
+  </div>
+</header>
+<main id="main"></main>
+
+<script>
+{
+const CREW={KL:"Systems / Lead Engineer",SB:"Lead Technician",JM:"Media Technician",RS:"Audio Technician",AG:"Operations Manager"};
+const NAMES={KL:"Kal",SB:"Sadiq",JM:"Joel",RS:"Ryder",AG:"Tony"};
+const nm=id=>NAMES[id];
+const BR={script:"Script",audio:"Audio",media:"Media",channel:"Channel"};
+// branch: [owner, tasks]; task: [label, owner, note, ideas?]; idea: [label, note?]
+const DATA={
+ up:{name:"Ultra Production",types:{
+  reddit:{name:"Reddit story",note:"Reddit post narrated over gameplay",br:{
+   script:["SB",[
+    ["Pick a story","SB","Choose a post that fits the channel.",[
+     ["r/AmItheAsshole","Open on the conflict, verdict at the end"],
+     ["r/ProRevenge","Long build-up and payoff"],
+     ["r/MaliciousCompliance","Workplace stories, good as a series"],
+     ["r/TIFU","Short and funny, good for Shorts"],
+     ["r/nosleep","Horror, slower pacing"]]],
+    ["Download the post","SB","Pulled automatically: title, author and original text."],
+    ["Rewrite & clean","SB","Generate the script: change names, cut filler, open on the best line. Hand to Ryder."]]],
+   audio:["RS",[
+    ["Generate narration","RS","Paste Sadiq's script into Cartesia and export.",[
+     ["Same voice per series"],
+     ["Second voice for quoted texts"]]],
+    ["Sound effects","RS","Effects on cuts and key moments, never over narration.",[
+     ["Text-message ping"],["Whoosh on cuts"],["Riser before the twist"]]],
+    ["Music","RS","Licensed track, quiet under the voice.",[
+     ["Tense beds","Revenge and drama"],["Dark ambient","Horror"],["Light and upbeat","Funny stories"]]],
+    ["Mix","RS","Balance voice, music and effects. Check the export."]]],
+   media:["JM",[
+    ["Record background gameplay","JM","Long gameplay to sit behind the story.",[
+     ["Minecraft parkour","Calm, for long talky stories like AITA"],
+     ["GTA V driving","Steady, for long revenge stories"],
+     ["Subway Surfers","Busy, for short funny stories"]]],
+    ["Edit","JM","Narration over gameplay, cut to length."],
+    ["Captions","JM","Large, word by word. Show the post at the start."],
+    ["Thumbnail","JM","Two options; Tony picks."]]],
+   channel:["AG",[
+    ["Title & description","AG","Written once the edit is done.",[
+     ["Quote the most surprising line"],["Ask the verdict question","For AITA stories"]]],
+    ["Upload","KL","Final technical check, reused-content check, upload."],
+    ["Sponsors","AG","Read placed after the opening."],
+    ["Analytics","AG","Which stories and games keep viewers. Feeds the next pick."]]]}},
+  gaming:{name:"Gaming commentary",note:"Commentary over recorded gameplay",br:{
+   script:["SB",[
+    ["Pick an angle","SB","Decide what the video is about.",[
+     ["Reviews & opinions","Right after a release"],
+     ["Challenge runs","Rule-based, good as a series"],
+     ["Rankings & tier lists","Searched long after upload"],
+     ["News reactions","Quick to make"]]],
+    ["Outline","SB","Beats and talking points before recording."]]],
+   audio:["RS",[
+    ["Record commentary","RS","Mic recording for the video.",[
+     ["Live while playing"],["Voiceover after the edit"]]],
+    ["Game audio","RS","Under the voice, up for big moments."],
+    ["Music","RS","Intros, menus and montages only."],
+    ["Mix","RS","Balance and check the export."]]],
+   media:["JM",[
+    ["Pick a game","JM","Choose what to play for the angle.",[
+     ["New releases","Record early for reviews"],
+     ["Minecraft, GTA, Elden Ring","Always searched, good for runs"],
+     ["Indie games","Less competition, loyal viewers"]]],
+    ["Recording setup","KL","Capture rigs and settings ready."],
+    ["Record gameplay","JM","Capture the sessions."],
+    ["Edit","JM","Quick cuts, zooms, jokes."],
+    ["Thumbnail","JM","Reaction plus a clear game shot."]]],
+   channel:["AG",[
+    ["Title & description","AG","Game name first."],
+    ["Upload","KL","Final technical check and upload."],
+    ["Community","AG","Replies and polls.",[
+     ["Vote on the next game"]]],
+    ["Analytics","AG","Which games bring new viewers."]]]}},
+  shorts:{name:"Shorts",note:"Vertical, under a minute",br:{
+   script:["SB",[
+    ["Pick a source","SB","One idea that pays off in under a minute.",[
+     ["Short posts","Like r/TIFU"],["Best moment of a full video"]]],
+    ["Rewrite","SB","Under a minute, hook in the first line."]]],
+   audio:["RS",[
+    ["Generate narration","RS","Same Cartesia voice, slightly faster."],
+    ["Sound","RS","One sound or music hit.",[
+     ["Trending sounds","Only ones you have rights to"]]]]],
+   media:["JM",[
+    ["Vertical edit","JM","Story top, gameplay bottom, captions middle.",[
+     ["Subway Surfers"],["Minecraft parkour"]]],
+    ["Captions","JM","Clear of on-screen buttons."]]],
+   channel:["KL",[
+    ["Posting","KL","Regular, queued ahead."],
+    ["Link to full video","AG","Every Short links to a full video."]]]}}
+ }},
+ tp:{name:"ThinkPiece",types:{
+  essay:{name:"Video essay",note:"Researched essay on one question",br:{
+   script:["SB",[
+    ["Pick a topic","SB","One question the essay answers.",[
+     ["History","Lots of archive material"],
+     ["Tech & society","Publish while it's current"],
+     ["Culture & media","Film, internet, media"],
+     ["Economics","Needs charts and graphics"]]],
+    ["Research","SB","Collect sources and keep them with the script."],
+    ["Write script","SB","Outline, then full script."],
+    ["Fact check","SB","A second person checks every claim."]]],
+   audio:["RS",[
+    ["Record narration","RS","Human narrator reads the final script."],
+    ["Cleanup","RS","Remove breaths and room noise."],
+    ["Music","RS","Under each section; drop it for key points."],
+    ["Mix","RS","Balance and check the export."]]],
+   media:["JM",[
+    ["Gather footage","JM","Visuals for each section. Log every source.",[
+     ["Archive.org"],["Museum collections"],["Stock B-roll"]]],
+    ["Graphics & maps","JM","Charts, maps, timelines. Every figure sourced."],
+    ["Edit","SB","Sadiq builds the structure; Joel adds visuals."],
+    ["Thumbnail","JM","One strong image, few words."]]],
+   channel:["AG",[
+    ["Title & description","AG","Pose the essay's question."],
+    ["Upload","KL","Final technical check and upload."],
+    ["Sponsors","AG","One read, after the intro."],
+    ["Community posts","AG","Updates and polls.",[
+     ["Viewers pick the next topic"]]],
+    ["Analytics","AG","Where viewers drop off."]]]}},
+  short:{name:"Essay short",note:"Clip cut from an essay",br:{
+   script:["SB",[
+    ["Pick the moment","SB","The most surprising point in the essay."],
+    ["Opening line","SB","Rewritten for new viewers."]]],
+   audio:["RS",[
+    ["Narration clip","RS","One strong line from the essay."],
+    ["Music","RS","One accent on the key point."]]],
+   media:["JM",[
+    ["Vertical reframe","JM","Graphics refit for vertical."],
+    ["Captions","JM","Clear of on-screen buttons."]]],
+   channel:["KL",[
+    ["Posting","KL","Regular, alongside essays."],
+    ["Link to essay","AG","Every short links to its essay."]]]}}
+ }}
+};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let st={ch:"up",type:"reddit",who:null};
+try{const s=JSON.parse(localStorage.getItem("studio.view")||"{}");if(DATA[s.ch]){st.ch=s.ch;st.type=DATA[s.ch].types[s.type]?s.type:Object.keys(DATA[s.ch].types)[0];}}catch(e){}
+const h=location.hash.slice(1);if(h==="thinkpiece"&&st.ch!=="tp"){st.ch="tp";st.type="essay";}if(h==="ultra"&&st.ch!=="up"){st.ch="up";st.type="reddit";}
+
+const root=document.documentElement;
+function setTheme(t,save){root.dataset.theme=t;$("theme").textContent=t==="light"?"Dark":"Light";if(save)try{localStorage.setItem("studio.mode",t);}catch(e){}}
+let th=null;try{th=localStorage.getItem("studio.mode");}catch(e){}
+setTheme(th==="dark"?"dark":"light");
+$("theme").onclick=()=>{setTheme(root.dataset.theme==="light"?"dark":"light",true);sky(performance.now());};
+
+function header(){
+ root.style.setProperty("--acc",`var(--${st.ch})`);
+ $("chTabs").innerHTML=[["tp","ThinkPiece"],["up","Ultra Production"]].map(([k,n])=>`<button role="tab" data-ch="${k}" aria-selected="${st.ch===k}">${n}</button>`).join("");
+ $("typeTabs").innerHTML=Object.entries(DATA[st.ch].types).map(([k,v])=>`<button role="tab" data-ty="${k}" aria-selected="${st.type===k}">${v.name}</button>`).join("");
+ $("crew").innerHTML=Object.keys(CREW).map(id=>`<button class="pill" data-who="${id}" aria-pressed="${st.who===id}" title="${CREW[id]}">${nm(id)}</button>`).join("");
+}
+$("chTabs").onclick=e=>{const b=e.target.closest("[data-ch]");if(!b||b.dataset.ch===st.ch)return;st.ch=b.dataset.ch;st.type=Object.keys(DATA[st.ch].types)[0];history.replaceState(null,"","#"+(st.ch==="tp"?"thinkpiece":"ultra"));go(true);};
+$("typeTabs").onclick=e=>{const b=e.target.closest("[data-ty]");if(!b||b.dataset.ty===st.type)return;st.type=b.dataset.ty;go(true);};
+$("crew").onclick=e=>{const b=e.target.closest("[data-who]");if(!b)return;st.who=st.who===b.dataset.who?null:b.dataset.who;go(false);};
+
+function tree(anim){
+ const T=DATA[st.ch].types[st.type],w=st.who;
+ const mark=own=>w?(own===w?" hit":" dim"):"";
+ let n=0,count=w==="KL"?1:0;
+ const cols=Object.keys(BR).map(k=>{
+  const [own,ls]=T.br[k];
+  if(own===w)count++;ls.forEach(l=>{if(l[1]===w)count++;});
+  const bm=w?(own===w?" hit":ls.some(l=>l[1]===w)?"":" dim"):"";
+  return `<section class="col" style="--c:var(--${k})" data-k="${k}">
+   <div class="box br${bm}" style="--i:${n++}"><h2>${BR[k]}</h2><span class="own" title="${CREW[own]}">${nm(own)}</span></div>
+   <div class="leaves">${ls.map((l,j)=>`<div class="item"><article class="box lf${mark(l[1])}" style="--i:${n++}"><div class="top"><h3><span class="step">${j+1}</span>${esc(l[0])}</h3><span class="own" title="${CREW[l[1]]}">${nm(l[1])}</span></div><p>${esc(l[2])}</p></article>${l[3]?`<div class="ideas${w&&l[1]!==w?" dim":""}">${l[3].map(i=>`<div class="idea" style="--i:${n++}"><b>${esc(i[0])}</b>${i[1]?`<span>${esc(i[1])}</span>`:""}</div>`).join("")}</div>`:""}</div>`).join("")}</div>
+  </section>`;}).join("");
+ const M=$("main");
+ M.className=anim?"enter":"";
+ M.innerHTML=`<svg id="wires" aria-hidden="true"></svg>
+  <div class="box root${w==="KL"?" hit":""}"><p class="chn">${DATA[st.ch].name}</p><h1>${esc(T.name)}</h1><p class="n">${esc(T.note)}</p><p class="rown"><span class="own" title="${CREW.KL}">Kal</span> Systems and design</p></div>
+  <p class="who">${w?`<b>${nm(w)}</b> ${CREW[w]} · ${count} task${count===1?"":"s"}`:""}</p>
+  <div class="cols">${cols}</div>`;
+ wire();
+}
+
+/* curved wiring, measured from the boxes as laid out */
+function wire(){
+ const M=$("main"),S=$("wires");if(!S)return;
+ const o=M.getBoundingClientRect(),R=el=>{const r=el.getBoundingClientRect();return{l:r.left-o.left,t:r.top-o.top,r:r.right-o.left,b:r.bottom-o.top,w:r.width,h:r.height};};
+ S.setAttribute("width",M.clientWidth);S.setAttribute("height",M.scrollHeight);
+ const rt=R(M.querySelector(".root")),x0=rt.l+rt.w/2,y0=rt.b;
+ const cols=[...M.querySelectorAll(".col")],firstTop=cols.length?R(cols[0].querySelector(".br")).t:0;
+ let p="";
+ cols.forEach(col=>{
+  const k=col.dataset.k,c=`var(--${k})`,bEl=col.querySelector(".br"),b=R(bEl),bOff=bEl.classList.contains("dim")?" off":"";
+  if(Math.abs(b.t-firstTop)<2){
+   const x1=b.l+b.w/2,y1=b.t,dy=(y1-y0)*.55;
+   p+=`<path class="gl${bOff}" style="stroke:${c};color:${c}" d="M${x0},${y0} C${x0},${y0+dy} ${x1},${y1-dy} ${x1},${y1}"/>`;
+  }
+  const sx=b.l+22,sy=b.b,rad=12;
+  col.querySelectorAll(".item").forEach(it=>{
+   const lf=it.querySelector(".lf"),L=R(lf),ly=L.t+22,lx=L.l,off=lf.classList.contains("dim")?" off":"";
+   p+=`<path class="gl${off}" style="stroke:${c};color:${c};opacity:${off?"":".85"}" d="M${sx},${sy} L${sx},${ly-rad} Q${sx},${ly} ${sx+rad},${ly} L${lx},${ly}"/>`;
+   p+=`<circle class="${off.trim()}" cx="${lx}" cy="${ly}" r="4.5" style="fill:${c};stroke:var(--surface);stroke-width:2"/>`;
+   const ids=it.querySelectorAll(".idea");if(!ids.length)return;
+   const ix=L.l+18,iy=L.b,r2=9,ioff=it.querySelector(".ideas").classList.contains("dim")?" off":"";
+   ids.forEach(d=>{const D=R(d),dy=D.t+D.h/2;
+    p+=`<path class="${ioff.trim()}" style="stroke:${c};stroke-width:1.6;stroke-dasharray:3 5;opacity:${ioff?"":".75"}" d="M${ix},${iy} L${ix},${dy-r2} Q${ix},${dy} ${ix+r2},${dy} L${D.l},${dy}"/>`;});
+  });
+ });
+ S.innerHTML=p;
+}
+function go(anim){try{localStorage.setItem("studio.view",JSON.stringify({ch:st.ch,type:st.type}));}catch(e){}header();tree(anim);}
+const ro=new ResizeObserver(()=>wire());ro.observe($("main"));
+document.fonts&&document.fonts.ready.then(wire);
+
+/* stars, dark mode only */
+const sc=$("stars"),g=sc.getContext("2d");let SW=0,SH=0,seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const stars=[...Array(220)].map(()=>({x:rnd(),y:rnd(),r:rnd()*1.1+.3,a:rnd()*.5+.1,z:rnd()*.8+.2}));
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches,t0=performance.now();let raf=0;
+function sky(now){
+ cancelAnimationFrame(raf);
+ if(root.dataset.theme!=="dark")return;
+ const d=devicePixelRatio||1;if(SW!==innerWidth||SH!==innerHeight){SW=innerWidth;SH=innerHeight;sc.width=SW*d;sc.height=SH*d;g.setTransform(d,0,0,d,0,0);}
+ const t=(now-t0)/1000;g.clearRect(0,0,SW,SH);g.fillStyle="#fff";
+ stars.forEach(s=>{g.globalAlpha=s.a;g.fillRect(((s.x*SW+(still?0:t*s.z*2.5))%SW+SW)%SW,s.y*SH,s.r,s.r);});
+ if(!still)raf=requestAnimationFrame(sky);
+}
+addEventListener("resize",()=>{if(still)sky(0);});
+go(true);sky(performance.now());
+}
+</script>
+</body>
+</html>
