@@ -6,7 +6,7 @@ _Last updated: 2026-12-05_
 
 ## Channel format
 - Reddit story narration (mostly r/TalesFromTheFrontDesk) over muted gameplay (Dirt Rally).
-- One story per video, or `[management]` several stories per video (Video 2 has three). Edit style: simple and cozy.
+- `[management]` Several stories per video. Current one: five stories, about 21 minutes. Edit style: simple and cozy.
 - Work folder: `~/Desktop/reddit_sample`. ChatCut project: `reddit_project`.
 
 ## Edit rules
@@ -23,7 +23,7 @@ _Last updated: 2026-12-05_
 ## Voiceover files `[management]`
 - Intro = story hook (first line) then the reusable channel intro ("Welcome to Ultra Production... Let's get into it.").
 - Names in `~/Desktop/reddit_sample`: `reddit_<id>_hook.wav`, `reddit_<id>_narration.wav`, `channel_intro_tftfd.wav`, `channel_outro.wav`. Raw combined takes end in `_RAW`, replaced ones in `_OLD`.
-- `[management]` Multi-story videos: first story's title read, then `channel_intro_tftfd_multi.wav` ("Today's stories were posted in..."), then the story. Later stories get a lead-in line before their title read, alternating `leadin_alright_next_story.wav` and `leadin_next_up.wav`. A title card plus blur covers lead-in and title read; captions hidden under it.
+- `[management]` Multi-story videos: first story's hook, then `channel_intro_tftfd_multi.wav` ("Today's stories were posted in..."), then the story. Later stories get a lead-in line before their title read, alternating `leadin_alright_next_story.wav` and `leadin_next_up.wav` (reuse these, keep it simple). A title card plus blur covers lead-in and title read; captions hidden under it.
 - Rename Cartesia downloads (`cartesia_<timestamp>_...wav`) right away so takes don't get mixed up.
 
 ## Cartesia script rules
@@ -37,12 +37,11 @@ _Last updated: 2026-12-05_
 - First line of the script is the cleaned title.
 
 ## Current status
-- Story 1 `reddit_1y798im`: timeline "Timeline" in ChatCut. No outro yet.
-- `[management]` Video 2 built: timeline "Video 2: three stories" (11:26), order `1y51i1i` mouse, `1y6z2yn` lazy, `1xxayp7` Mr. Mask. Footage: Dirt Rally run 1 (897 to 1044s), run 2 story 1 ranges plus 1376 to 1546.8s (crash at 1477.5 to 1485.5 cut), rallycross 662 to 782s. Waiting on QC review.
-- `[management]` Unused clean footage left: rallycross 782 to 840s only. Next video needs new gameplay.
+- `[management]` Main video: timeline "Full video: five stories" (21:24). Order: `1y798im` (story 1 with its hook), `1y51i1i` mouse, `1y6z2yn` lazy, `1xxayp7` Mr. Mask, `1xreax4` Mr. Waffle breakfast, `1rp2duv` wrong Spanbridge. Older "Timeline" and "Video 2: three stories" kept as backups only.
+- `[management]` Footage after story 1 plays at 95% speed so the whole recording is used once with no repeats: rally run 2 back half, rally run 1, rallycross races 1 to 3 (race 1 spin at 238.5 to 246.5s cut). The Dirt Rally recording is now fully used. Next video needs new gameplay.
 - Save Story bookmarklet: source in `tools/save_story.src.js`, rebuild with `node tools/build_bookmarklet.js`. Reddit refuses its data request in Brave, so it reads the post off the page; open "Read more" first.
 
 ## Next
-1. QC feedback on Video 2, then export.
-2. Decide on the outro (`channel_outro.wav` exists, not placed in either video).
-3. Record new gameplay for the next video.
+1. QC review of "Full video: five stories", then export.
+2. Decide on the outro (`channel_outro.wav` exists, not placed).
+3. Record new gameplay before the next video.
