@@ -23,7 +23,7 @@ _Last updated: 2026-12-05_
 ## Voiceover files `[management]`
 - Intro = story hook (first line) then the reusable channel intro ("Welcome to Ultra Production... Let's get into it.").
 - Names in `~/Desktop/reddit_sample`: `reddit_<id>_hook.wav`, `reddit_<id>_narration.wav`, `channel_intro_tftfd.wav`, `channel_outro.wav`. Raw combined takes end in `_RAW`, replaced ones in `_OLD`.
-- `[management]` Multi-story videos: first story's hook, then `channel_intro_tftfd_multi.wav` ("Today's stories were posted in..."), then the story. Later stories get a lead-in line before their title read, alternating `leadin_alright_next_story.wav` and `leadin_next_up.wav` (reuse these, keep it simple). A title card plus blur covers lead-in and title read; captions hidden under it.
+- `[management]` Multi-story videos: first story's hook, then `channel_intro_tftfd_multi_calm.wav` ("Today's stories were posted in..."). Its "Welcome... to Ultra Production" is spliced from the calmer take `reddit_1y798im_hook_plus_intro_RAW2.wav` (small pause after "Welcome"); the plain multi take sounded too enthusiastic, then the story. Later stories get a lead-in line before their title read, alternating `leadin_alright_next_story.wav` and `leadin_next_up.wav` (reuse these, keep it simple). A title card plus blur covers lead-in and title read; captions hidden under it.
 - Rename Cartesia downloads (`cartesia_<timestamp>_...wav`) right away so takes don't get mixed up.
 
 ## Cartesia script rules
