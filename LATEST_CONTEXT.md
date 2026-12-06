@@ -2,7 +2,7 @@
 
 Read this first. Only current rules and what's next. Update it when a decision changes.
 
-_Last updated: 2026-12-03_
+_Last updated: 2026-12-05_
 
 ## Channel format
 - Reddit story narration (mostly r/TalesFromTheFrontDesk) over muted gameplay (Dirt Rally).
@@ -10,7 +10,8 @@ _Last updated: 2026-12-03_
 - Work folder: `~/Desktop/reddit_sample`. ChatCut project: `reddit_project`.
 
 ## Edit rules
-- Gameplay audio muted. Music: non-copyright from Freesound (credits in `music/CREDITS.txt`), about -15 to -18 dB under the voice.
+- Gameplay audio muted. Music: CC0 from Freesound (credits in `music/CREDITS.txt`), sitting about 13 to 15 dB under the voice. Skip quiet track intros.
+- `[management]` Music should feel light and "story time": guitar lofi or groovy beats. No piano-led or eerie tracks (viewer feedback). Story 1 now uses Seth_Makes_Sounds 684980 Cool Guitar and 691837 Easy Going.
 - Cut menus, loading screens, pause menus, freezes and crash resets out of the gameplay.
 - Captions: Arial bold, white, no background. Each word snaps to blue (#4DA8FF) when spoken, with no fade. Captions stay up through pauses until the next line.
 - Title card: plain frosted Reddit card, plain fade in and out, no channel tag, Arial.
