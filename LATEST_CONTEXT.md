@@ -34,13 +34,14 @@ _Last updated: 2026-12-05_
 - First line of the script is the cleaned title.
 
 ## Current status
-- Story 1 `reddit_1y798im`: video edited in ChatCut. Gameplay freezes fixed and "lag*" pop-ups added. No outro yet.
-- Stories 2 to 4 have their Cartesia scripts rewritten and ready for voiceover:
-  - `reddit_1y3fp1e`: Customer demands I go against business policy
-  - `reddit_1y59yt4`: 'Twas the day before Thanksgiving (contains one f-word, decide whether to keep it)
-  - `reddit_1yb0uq1`: "So, what's gonna happen now?!"
+- Story 1 `reddit_1y798im`: video edited in ChatCut (new hook plus channel intro, Easy Going music, big outlined captions). No outro yet.
+- `[management]` Stories 2 to 4 (`1y3fp1e`, `1y59yt4`, `1yb0uq1`) dropped. Queue is now three new stories, Cartesia versions are only the Save Story tool's first pass:
+  - `reddit_1y51i1i`: Guest's company paid for her room, she wanted compensation in cash
+  - `reddit_1y6z2yn`: Maybe I'm just lazy but I'm not paid to do other peoples jobs
+  - `reddit_1xxayp7`: Guest did not want to show me his face, so I guess I'm racist now
+- Save Story bookmarklet: source in `tools/save_story.src.js`, rebuild with `node tools/build_bookmarklet.js`. Reddit refuses its data request in Brave, so it reads the post off the page; open "Read more" first.
 
 ## Next
-1. Review the three new scripts, then generate Cartesia voiceovers (title read plus story).
-2. Decide on the outro for story 1 (`outro.wav` exists, not placed yet).
-3. Build videos 2 to 4 with the same template as story 1.
+1. Rewrite the three new Cartesia scripts by the rules above, then generate voiceovers (hook line plus story).
+2. Decide on the outro for story 1 (`channel_outro.wav` exists, not placed yet).
+3. Build the next videos with the same template as story 1.
