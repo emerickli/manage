@@ -19,6 +19,11 @@ _Last updated: 2026-12-05_
 - Freeze cuts get a static "lag*" text slapped on: big, centered, no tilt, no animation, about 1 second.
 - No em dashes or bullet points between words anywhere on screen.
 
+## Voiceover files `[management]`
+- Intro = story hook (first line) then the reusable channel intro ("Welcome to Ultra Production... Let's get into it.").
+- Names in `~/Desktop/reddit_sample`: `reddit_<id>_hook.wav`, `reddit_<id>_narration.wav`, `channel_intro_tftfd.wav`, `channel_outro.wav`. Raw combined takes end in `_RAW`, replaced ones in `_OLD`.
+- Rename Cartesia downloads (`cartesia_<timestamp>_...wav`) right away so takes don't get mixed up.
+
 ## Cartesia script rules
 - Each story `.md` has `## Original` (OP's raw post) and `## Cartesia version` (the TTS script).
 - Rewrite from the Original. Stay true to OP's voice, jokes and phrasing.
