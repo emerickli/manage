@@ -25,6 +25,7 @@ _Last updated: 2026-12-05_
 - Rename Cartesia downloads (`cartesia_<timestamp>_...wav`) right away so takes don't get mixed up.
 
 ## Cartesia script rules
+- `[management]` Voice: Kyle (Approachable Friend), sonic-3.6, WAV 44.1 kHz, speed 0.7, volume 1.0, emotion angry (keeps Kyle's tone down; neutral/calm is too bright). Generated via API with `~/.api_keys/cartesia`.
 - Each story `.md` has `## Original` (OP's raw post) and `## Cartesia version` (the TTS script).
 - Rewrite from the Original. Stay true to OP's voice, jokes and phrasing.
 - No dashes, bullet markers, markdown, asterisks or parentheses. Use periods, commas or ellipses for pauses.
@@ -35,13 +36,10 @@ _Last updated: 2026-12-05_
 
 ## Current status
 - Story 1 `reddit_1y798im`: video edited in ChatCut (new hook plus channel intro, Easy Going music, big outlined captions). No outro yet.
-- `[management]` Stories 2 to 4 (`1y3fp1e`, `1y59yt4`, `1yb0uq1`) dropped. Queue is now three new stories, Cartesia versions are only the Save Story tool's first pass:
-  - `reddit_1y51i1i`: Guest's company paid for her room, she wanted compensation in cash
-  - `reddit_1y6z2yn`: Maybe I'm just lazy but I'm not paid to do other peoples jobs
-  - `reddit_1xxayp7`: Guest did not want to show me his face, so I guess I'm racist now
+- `[management]` Stories 2 to 4 dropped. Three new stories have rewritten scripts and narrations (`reddit_<id>_narration.wav`): `1y6z2yn` (1:40), `1y51i1i` (3:42), `1xxayp7` (7:25).
 - Save Story bookmarklet: source in `tools/save_story.src.js`, rebuild with `node tools/build_bookmarklet.js`. Reddit refuses its data request in Brave, so it reads the post off the page; open "Read more" first.
 
 ## Next
-1. Rewrite the three new Cartesia scripts by the rules above, then generate voiceovers (hook line plus story).
-2. Decide on the outro for story 1 (`channel_outro.wav` exists, not placed yet).
-3. Build the next videos with the same template as story 1.
+1. Write and voice the in-between story introductions.
+2. Decide on the outro (`channel_outro.wav` exists, not placed yet).
+3. Build the next video with the three new narrations, same template as story 1.
