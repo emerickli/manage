@@ -2,7 +2,9 @@
 
 Read this first. Only current rules and what's next. Update it when a decision changes.
 
-_Last updated: 2026-12-06_
+`[management]` How-to for the whole process (apps, tools, settings, scripts): `skills/ultra-production-reddit-video/SKILL.md`. Copy that folder into `~/.claude/skills/` to use it as a skill. Update it and its "Last changed" date whenever the process changes.
+
+_Last updated: 2026-12-11_
 
 ## Channel format
 - Reddit story narration (mostly r/TalesFromTheFrontDesk) over muted gameplay (Dirt Rally).
@@ -45,7 +47,7 @@ _Last updated: 2026-12-06_
 - `[management]` QC previews were shared on Vimeo (480p, 24fps); local preview files deleted. Final export: `Ultra_Production_Five_Stories_FINAL_1080p60.mp4` in the work folder (1080p, 60fps, H.264, about 3.2 GB). 60fps export gives true 60fps motion from the 60fps gameplay even though the timeline is 30fps.
 - Save Story bookmarklet: source in `tools/save_story.src.js`, rebuild with `node tools/build_bookmarklet.js`. Reddit refuses its data request in Brave, so it reads the post off the page; open "Read more" first.
 
-- `[management]` Shorts: Jasper (`1y798im`) split into two vertical Shorts (1080x1920, 60fps) in `~/Desktop/reddit_sample/shorts/`: `Jasper_Short_Part1.mp4` (2:24, ends on "he didn't need to know that" then "Follow for part two") and `Jasper_Short_Part2.mp4` (1:18, opens with the same title card and title narration, no recap, ends "Follow for more stories like this"). Voice is 1.4x faster with pitch raised 1.25x (`ffmpeg -af "asetrate=44100*1.25,aresample=44100,atempo=1.12"`). Music quieter than the main video (about -27 to -37 dB). Gameplay is the story 1 opening footage, center-cropped to fill; title card at 90% near the top with captions hidden under it; captions use CaptionPop at 96px, 13 characters per line, above the car (top 640). Check caption cards for ASR splits (e.g. "CamperTime" became "Um"). Ask before exporting. Timelines "Short: Jasper part 1" and "Short: Jasper part 2".
+- `[management]` Shorts: Jasper (`1y798im`) split into two vertical Shorts (1080x1920, 60fps) in `~/Desktop/reddit_sample/shorts/`: `Jasper_Short_Part1.mp4` (2:24, ends on "he didn't need to know that" then "Follow for part two") and `Jasper_Short_Part2.mp4` (1:18, opens with the same title card and title narration, no recap, ends "Follow for more stories like this"). Voice is 1.4x faster with pitch raised 1.25x (`ffmpeg -af "asetrate=44100*1.25,aresample=44100,atempo=1.12"`). Music quieter than the main video (about -27 to -37 dB). Gameplay is the story 1 opening footage, center-cropped to fill; title card at 90% near the top with captions hidden under it; captions use CaptionPop at 96px, 13 characters per line, above the car (top 640). Check caption cards for ASR splits (e.g. "CamperTime" became "Um"). Ask before exporting. Timelines "Short: Jasper part 1" and "Short: Jasper part 2". Mascot O Algo (Union Jack shirt) sits bottom-left with his mouth synced to the voice; the Shorts need re-exporting with him.
 
 ## Next
 1. Check the final export (length 21:45, 60fps, audio), then upload to YouTube and set up the end screen in YouTube Studio over the last 10 seconds.
