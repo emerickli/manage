@@ -10,10 +10,11 @@ _Last updated: 2026-12-11_
 - Reddit story narration (mostly r/TalesFromTheFrontDesk) over muted gameplay (Dirt Rally).
 - `[management]` Several stories per video. Current one: five stories, about 21 minutes. Edit style: simple and cozy.
 - Work folder: `~/Desktop/reddit_sample`. ChatCut project: `reddit_project`.
+- `[management]` Video 2 work folder: `~/Desktop/reddit_two`.
 
 ## Edit rules
 - Gameplay audio muted. Music: CC0 from Freesound (credits in `music/CREDITS.txt`), sitting about 13 to 15 dB under the voice. Skip quiet track intros.
-- `[management]` Music should feel light and "story time": guitar lofi or groovy beats. No piano-led or eerie tracks (viewer feedback). Story 1 uses only Seth_Makes_Sounds 691837 Easy Going, looped (preferred track).
+- `[management]` Music should feel light and "story time": guitar lofi or groovy beats. No piano-led or eerie tracks (viewer feedback). Each video gets new music: never reuse a track from an earlier video (video 1 used Seth_Makes_Sounds 691837 Easy Going and the other tracks in `reddit_sample/music/`).
 - Cut menus, loading screens, pause menus, freezes and crash resets out of the gameplay.
 - `[management]` Scan new gameplay for capture freezes before editing (picture stops while the game keeps running; easy to miss in stills): `ffmpeg -i in.mp4 -an -vf scale=160:90,freezedetect=n=0.002:d=0.25 -f null -` (ffmpeg installed via Homebrew). A still car on the starting grid also shows up; that is fine. When recording, lower the capture load (30fps or hardware encoder).
 - `[management]` Never reuse a gameplay clip across videos. Any jump in the footage (cut, run change, different game mode) gets a cross dissolve (15f, 24f for a mode change).
@@ -26,8 +27,9 @@ _Last updated: 2026-12-11_
 
 ## Voiceover files `[management]`
 - Intro = story hook (first line) then the reusable channel intro ("Welcome to Ultra Production... Let's get into it.").
-- Names in `~/Desktop/reddit_sample`: `reddit_<id>_hook.wav`, `reddit_<id>_narration.wav`, `channel_intro_tftfd.wav`, `channel_outro.wav`. Raw combined takes end in `_RAW`, replaced ones in `_OLD`.
-- `[management]` Multi-story videos: first story's hook, then `channel_intro_tftfd_multi_calm.wav` ("Today's stories were posted in..."). Its "Welcome... to Ultra Production" and "Let's... get into it" are spliced from the calmer take `reddit_1y798im_hook_plus_intro_RAW2.wav` (small pauses after "Welcome" and "Let's"); the plain multi take sounded too enthusiastic, then the story. Later stories get a lead-in line before their title read, alternating `leadin_alright_next_story.wav` and `leadin_next_up.wav` (reuse these, keep it simple). A title card plus blur covers lead-in and title read; captions hidden under it.
+- Names (in the video's work folder): `reddit_<id>_hook.wav`, `reddit_<id>_narration.wav`, `channel_intro_tftfd.wav`, `channel_outro.wav`. Raw combined takes end in `_RAW`, replaced ones in `_OLD`.
+- `[management]` Each video gets a freshly generated channel intro and new lead-in lines; never reuse them from an earlier video. Only `channel_outro.wav` carries over. The notes below describe video 1's versions as a reference for tone and structure.
+- `[management]` Multi-story videos: first story's hook, then `channel_intro_tftfd_multi_calm.wav` ("Today's stories were posted in..."). Its "Welcome... to Ultra Production" and "Let's... get into it" are spliced from the calmer take `reddit_1y798im_hook_plus_intro_RAW2.wav` (small pauses after "Welcome" and "Let's"); the plain multi take sounded too enthusiastic, then the story. Later stories get a lead-in line before their title read, alternating `leadin_alright_next_story.wav` and `leadin_next_up.wav` within the video (keep it simple). A title card plus blur covers lead-in and title read; captions hidden under it.
 - `[management]` Outro: `channel_outro.wav` ("Well, that's it from us... Like and sub for more.") right after the last story, then 10 seconds of heavily blurred gameplay (Gaussian blur radius 250 on the clip, fades in) for YouTube's end screen. Old outro kept as `channel_outro_OLD.wav`.
 - Rename Cartesia downloads (`cartesia_<timestamp>_...wav`) right away so takes don't get mixed up.
 

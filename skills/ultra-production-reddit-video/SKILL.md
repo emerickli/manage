@@ -7,7 +7,7 @@ description: Make an Ultra Production Reddit story video end to end (long-form m
 
 > **Keep this skill current.** The process changes as the channel learns. Whenever a step, setting or rule changes, edit this file in `emerickli/manage` and update the date below. Rules in `LATEST_CONTEXT.md` win if the two disagree; fix this file when you notice.
 >
-> **Last changed: 2026-12-11 (created).**
+> **Last changed: 2026-12-11 (fresh music, intro and lead-ins per video; work folder per video).**
 
 Read `LATEST_CONTEXT.md` in this repo first for the current status and next steps. This skill is the how-to; LATEST_CONTEXT is the what's-now.
 
@@ -23,15 +23,15 @@ Read `LATEST_CONTEXT.md` in this repo first for the current status and next step
 
 | Job | Tool |
 | --- | --- |
-| Save a Reddit post | Save Story bookmarklet (`~/Desktop/reddit_sample/tools/`), run in Brave on the post page |
+| Save a Reddit post | Save Story bookmarklet (`tools/` in the work folder), run in Brave on the post page |
 | Voice | Cartesia API (`/tts/bytes`), voice Kyle, model sonic-3.6. Check takes with Cartesia STT (ink-whisper) |
-| Music | Freesound CC0 tracks in `~/Desktop/reddit_sample/music/` (credits in `CREDITS.txt`) |
+| Music | New Freesound CC0 tracks for each video in `music/` of the work folder (credits in `CREDITS.txt`) |
 | Editing | ChatCut Desktop, project `reddit_project` (id `d09a410c-c17b-401d-9f66-c0481e9e690b`), via the `chatcut_desktop` MCP tools |
 | Audio prep, QC | `ffmpeg`, `ffprobe`, `sox` (Homebrew) |
 | Mascot sprites | Python with Pillow + numpy in a scratch venv (`python3 -m venv venv && venv/bin/pip install pillow numpy`; system Python refuses pip installs) |
 | Context doc | `gh api` PUT to `repos/emerickli/manage/contents/LATEST_CONTEXT.md` with the current sha |
 
-Work folder: `~/Desktop/reddit_sample`. Gameplay source: Dirt Rally recordings (the 2026-12-02 recording is used up; new gameplay must be recorded).
+Work folder: one per video (video 1 `~/Desktop/reddit_sample`, video 2 `~/Desktop/reddit_two`). Gameplay source: Dirt Rally recordings (the 2026-12-02 recording is used up; new gameplay must be recorded).
 
 ## 1. Pick and save stories
 
@@ -53,7 +53,7 @@ Edit `## Cartesia version` by hand, from the Original:
 
 `scripts/cartesia_tts.sh <text-file> <out.wav>` (Kyle `c961b81c-a935-4c17-bfb3-ba2239de8c2f`, sonic-3.6, WAV 44.1 kHz, speed 0.8, volume 1.0, emotion angry).
 - Files: `reddit_<id>_hook.wav` (first line), `reddit_<id>_narration.wav`. Old takes get `_OLD`, raw combined takes `_RAW`.
-- Reuse channel pieces: `channel_intro_tftfd_multi_calm.wav` (multi-story intro), `leadin_alright_next_story.wav` / `leadin_next_up.wav` (alternate between stories), `channel_outro.wav`.
+- Generate a new multi-story channel intro and two new lead-in lines (alternate them between stories) for every video; never reuse ones from an earlier video. Only `channel_outro.wav` is reused.
 - Run STT on each take and compare with the script; regenerate lines that are misread.
 - Join pieces with `sox` (use `--ignore-length` on Cartesia files).
 
@@ -64,7 +64,7 @@ Order: story 1 hook, then multi intro, then story 1. Each later story: lead-in l
 - **Gameplay:** muted. Scan every new recording for capture freezes before editing (`scripts/qc_scan.sh`). Cut menus, loads, pauses, freezes, crash resets. Never reuse a clip across videos. Jumps in footage get a Cross Dissolve (15f, 24f for a game mode change). A freeze cut can get a static "lag*" text for about 1s.
 - **Title card:** MG asset "Reddit title card (frosted)" (`8dd33cc489`), plain fade, set the title via `propertyOverrides.title`. Put a Gaussian Blur (radius 50) on the gameplay under the card with a rectangle mask and opacity keyframes so it fades with the card. Hide caption cards under the title card (`edit_captions delete_cards`, which hides).
 - **Captions:** transcribe the voice track, then caption template `CaptionPop.jsx` (project workspace `caption-snap/`): Montserrat Black, white, black outline, word turns #4DA8FF with a pop, max 2 lines, low under the car (long-form) and clear of the speedometer. Read every card with `read_captions words:true` and fix ASR mistakes with `set_card_text` / `merge_cards` (example: "CamperTime" split into "campertime" + "Um").
-- **Music:** one CC0 track looped (preferred: Seth_Makes_Sounds 691837 Easy Going), about 13 to 15 dB under the voice, light guitar lofi or groovy. Not piano-led or eerie. Skip quiet intros. Fade in 45f, out 60f.
+- **Music:** one CC0 track looped, new for each video (never reuse a track from an earlier video), about 13 to 15 dB under the voice, light guitar lofi or groovy. Not piano-led or eerie. Skip quiet intros. Fade in 45f, out 60f.
 - **Outro:** `channel_outro.wav` right after the last story, then 10s of gameplay with Gaussian Blur radius 250 (fades in) for the YouTube end screen.
 
 ## 5. Shorts (vertical 1080x1920, 30fps timeline)
