@@ -75,13 +75,14 @@ Order: story 1 hook, then multi intro, then story 1. Each later story: lead-in l
 ## 5. Shorts (vertical 1080x1920, 30fps timeline)
 
 1. **Split** a story into parts under 3 minutes at a cliffhanger line. Part 1 = narration from the start (it already starts with the hook/title) + 0.4s silence + "Follow for part two." Part 2 = the title line (same as part 1) + narration from the split + 0.4s silence + "Follow for more stories like this." No recap.
-2. **Speed up:** `ffmpeg -i in.wav -af "asetrate=44100*1.25,aresample=44100,atempo=1.12" out.wav` (1.4x speed, pitch 1.25x).
+2. **Speed up:** `ffmpeg -i in.wav -af "asetrate=44100*1.25,aresample=44100,atempo=<speed/1.25>" out.wav`. Pitch stays 1.25x. Aim for about 250 to 265 words per minute overall: 1.28x for a narration made at speed 1.0, 1.4x for one made at 0.8 to 0.9. Drop the long-form lead-in ("This one is"), and for a woman narrator add a short "This one's from the wife's side." after the title in part 1.
 3. **New timeline per part** ("Short: <name> part N"). Gameplay center-crop fill: `left -1167, top 0, width 3413, height 1920`. Reuse already-clean footage ranges.
-4. **Title card** scaled to 1728x972 at left -324, top 214, `glassOpacity 0.62`, about 118 frames, with the frost blur mask (center 0.5/0.36458, size 0.93333x0.225, corner_radius 32, feather 1; send the full mask shape) and opacity keyframes matching the card.
-5. **Captions:** CaptionPop at fontSize 96, outlineWidth 20, 13 characters per line, 2 lines, track layout left 50, top 640, width 980, height 340 (above the car). Hide cards under the title card.
-6. **Music** a lot quieter than long-form (user set -26.8 to -37.4 dB).
-7. **Mascot O Algo** (section 6).
-8. Preview frames, then ask before exporting.
+4. **Title card** scaled to 1728x972 at left -324, top 214, `glassOpacity 0.62`, ending as the spoken title ends (about 104 to 128 frames), with the frost blur mask (center 0.5/0.36458, size 0.93333x0.225, corner_radius 32, feather 1; send the full mask shape) and opacity keyframes matching the card.
+5. **Captions:** CaptionPop at fontSize 96, outlineWidth 20, 13 characters per line, 2 lines, track layout left 50, top 640, width 980, height 340 (above the car). Hide cards under the title card. Full punctuation, no gaps, words checked against the script, same as long-form.
+6. **Music** a lot quieter than long-form (-24 to -37 dB; video 2 uses -27.5 dB).
+7. **Mascot O Algo** (section 6) only if the user asks: the finished video 1 Shorts and the video 2 Shorts have none.
+8. **First frame:** check frame 0 of each Short. Move the gameplay start if it opens on a TIME/DIFF popup or with the car against the camera.
+9. Preview frames, then ask before exporting.
 
 ## 6. O Algo mascot (mouth synced to the voice)
 

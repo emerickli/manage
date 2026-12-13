@@ -56,7 +56,10 @@ _Last updated: 2026-12-13_
 
 - `[management]` Shorts: Jasper (`1y798im`) split into two vertical Shorts (1080x1920, 60fps) in `~/Desktop/reddit_sample/shorts/`: `Jasper_Short_Part1.mp4` (2:24, ends on "he didn't need to know that" then "Follow for part two") and `Jasper_Short_Part2.mp4` (1:18, opens with the same title card and title narration, no recap, ends "Follow for more stories like this"). Voice is 1.4x faster with pitch raised 1.25x (`ffmpeg -af "asetrate=44100*1.25,aresample=44100,atempo=1.12"`). Music quieter than the main video (about -27 to -37 dB). Gameplay is the story 1 opening footage, center-cropped to fill; title card at 90% near the top with captions hidden under it; captions use CaptionPop at 96px, 13 characters per line, above the car (top 640). Check caption cards for ASR splits (e.g. "CamperTime" became "Um"). Ask before exporting. Timelines "Short: Jasper part 1" and "Short: Jasper part 2". Mascot O Algo (Union Jack shirt) sits bottom-left with his mouth synced to the voice; the Shorts need re-exporting with him.
 
+- `[management]` Video 2 (r/cheating_stories, folder `~/Desktop/reddit_two`, ChatCut project `reddit_two`): exported as `Ultra_Production_Cheating_Stories_FINAL_1080p60.mp4` (17:40), quality scan clean. Four Shorts built, not exported yet: "Short: Fiance part 1" (2:24) and "part 2" (2:16) from `1y5emiv`, "Short: Husband part 1" (0:58) and "part 2" (1:27) from `1y59fu4`. Shorts voice speed now depends on the narration: about 250 to 265 words per minute, pitch 1.25x. No mascot unless asked.
+
 ## Next
+0. Export the four video 2 Shorts once the user says go, then upload video 2 and its Shorts.
 1. Check the final export (length 21:45, 60fps, audio), then upload to YouTube and set up the end screen in YouTube Studio over the last 10 seconds.
 2. Upload the two Jasper Shorts (part 1 first) and link part 2 from part 1.
 3. Record new gameplay for the next video and scan it for freezes first.
