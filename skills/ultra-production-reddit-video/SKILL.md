@@ -45,6 +45,7 @@ Work folder: one per video (video 1 `~/Desktop/reddit_sample`, video 2 `~/Deskto
 Edit `## Cartesia version` by hand, from the Original:
 - First line is the cleaned title. Keep OP's voice, jokes and phrasing.
 - No dashes, bullets, markdown, asterisks or parentheses. Pauses with periods, commas or ellipses.
+- Say a "/" in the post as the word "slash" ("pregnant/postpartum" is "pregnant slash postpartum"). Never swap it for "and" or "or".
 - Spell out numbers, money, times and abbreviations ("two hundred dollars", "seven p.m.").
 - Fix typos, split run-ons, emphasis with short words and periods ("I. Wonder. Why.").
 - Drop TL;DR and "Edit:" replies.
@@ -63,7 +64,7 @@ Order: story 1 hook, then multi intro, then story 1. Each later story: lead-in l
 
 - **Gameplay:** muted. Scan every new recording for capture freezes before editing (`scripts/qc_scan.sh`). Cut menus, loads, pauses, freezes, crash resets. Never reuse a clip across videos. Jumps in footage get a Cross Dissolve (15f, 24f for a game mode change). A freeze cut can get a static "lag*" text for about 1s.
 - **Title card:** MG asset "Reddit title card (frosted)" (`8dd33cc489`), plain fade, set the title via `propertyOverrides.title`. Put a Gaussian Blur (radius 50) on the gameplay under the card with a rectangle mask and opacity keyframes so it fades with the card. Hide caption cards under the title card (`edit_captions delete_cards`, which hides).
-- **Captions:** transcribe the voice track, then caption template `CaptionPop.jsx` (project workspace `caption-snap/`): Montserrat Black, white, black outline, word turns #4DA8FF with a pop, max 2 lines, low under the car (long-form) and clear of the speedometer. Read every card with `read_captions words:true` and fix ASR mistakes with `set_card_text` / `merge_cards` (example: "CamperTime" split into "campertime" + "Um").
+- **Captions:** transcribe the voice track, then caption template `CaptionPop.jsx` (project workspace `caption-snap/`): Montserrat Black, white, black outline, word turns #4DA8FF with a pop, max 2 lines, low under the car (long-form) and clear of the speedometer. Read every card with `read_captions words:true` and fix ASR mistakes with `set_card_text` / `merge_cards` (example: "CamperTime" split into "campertime" + "Um"). Keep the last caption up through every break in the voice: extend each card to the start of the next one (`set_card_timing`). Changing a voice clip's speed resets this, so do it last and check again after any speed change.
 - **Music:** one CC0 track looped, new for each video (never reuse a track from an earlier video), about 13 to 15 dB under the voice, light guitar lofi or groovy. Not piano-led or eerie. Skip quiet intros. Fade in 45f, out 60f.
 - **Outro:** `channel_outro.wav` right after the last story, then 10s of gameplay with Gaussian Blur radius 250 (fades in) for the YouTube end screen.
 

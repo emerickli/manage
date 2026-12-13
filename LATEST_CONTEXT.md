@@ -18,7 +18,7 @@ _Last updated: 2026-12-11_
 - Cut menus, loading screens, pause menus, freezes and crash resets out of the gameplay.
 - `[management]` Scan new gameplay for capture freezes before editing (picture stops while the game keeps running; easy to miss in stills): `ffmpeg -i in.mp4 -an -vf scale=160:90,freezedetect=n=0.002:d=0.25 -f null -` (ffmpeg installed via Homebrew). A still car on the starting grid also shows up; that is fine. When recording, lower the capture load (30fps or hardware encoder).
 - `[management]` Never reuse a gameplay clip across videos. Any jump in the footage (cut, run change, different game mode) gets a cross dissolve (15f, 24f for a mode change).
-- `[management]` Captions: big Montserrat Black (about 100px), white with thick black outline, no background, up to 2 lines, low on screen below the car, clear of the speedometer. Each word turns blue (#4DA8FF) when spoken with a faint pop. Captions stay up through pauses. (Arial rule dropped.)
+- `[management]` Captions: big Montserrat Black (about 100px), white with thick black outline, no background, up to 2 lines, low on screen below the car, clear of the speedometer. Each word turns blue (#4DA8FF) when spoken with a faint pop. Captions stay up through pauses: when the voice breaks, the last caption stays on screen until the next one starts, it never disappears early. (Arial rule dropped.)
 - Title card: plain frosted Reddit card, plain fade in and out, no channel tag, Arial.
 - Frost blur: subtle.
 - `[management]` Blur radius scale is 0 to 500: 50 is subtle (title cards), 250 is fully frosted.
@@ -38,6 +38,7 @@ _Last updated: 2026-12-11_
 - Each story `.md` has `## Original` (OP's raw post) and `## Cartesia version` (the TTS script).
 - Rewrite from the Original. Stay true to OP's voice, jokes and phrasing.
 - No dashes, bullet markers, markdown, asterisks or parentheses. Use periods, commas or ellipses for pauses.
+- `[management]` Say a "/" in the post as the word "slash" ("pregnant/postpartum" is "pregnant slash postpartum"). Never swap it for "and" or "or".
 - Spell out numbers, money and abbreviations ("two hundred dollars", "seven p.m.", "Do Not Disturb", "general manager").
 - Fix typos. Split run-on sentences. Emphasis via short words with periods ("I. Wonder. Why.").
 - Drop the TL;DR and any "Edit:" replies to Reddit comments.
