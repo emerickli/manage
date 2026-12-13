@@ -7,7 +7,7 @@ description: Make an Ultra Production Reddit story video end to end (long-form m
 
 > **Keep this skill current.** The process changes as the channel learns. Whenever a step, setting or rule changes, edit this file in `emerickli/manage` and update the date below. Rules in `LATEST_CONTEXT.md` win if the two disagree; fix this file when you notice.
 >
-> **Last changed: 2026-12-11 (fresh music, intro and lead-ins per video; work folder per video).**
+> **Last changed: 2026-12-12 (keep 34F/34M tags in titles; recheck captions after any timeline edit).**
 
 Read `LATEST_CONTEXT.md` in this repo first for the current status and next steps. This skill is the how-to; LATEST_CONTEXT is the what's-now.
 
@@ -48,6 +48,7 @@ Edit `## Cartesia version` by hand, from the Original:
 - Rotate the lead-ins between later stories: "Next up.", "Next story is...", "This one is...". Put the lead-in, title and story in one voice take.
 - When a story is told by a woman, say so once in a few plain words before it starts ("This first one is from the wife's side."). Keep it quick and don't make a thing of it.
 - Say a "/" in the post as the word "slash" ("pregnant/postpartum" is "pregnant slash postpartum"). Never swap it for "and" or "or".
+- Keep age and gender tags from the post title, they are uniquely Reddit. The card shows them as posted ("34F"); the script spells them out so Kyle says them: "My wife, thirty four F, has been cheating on me, thirty four M".
 - Spell out numbers, money, times and abbreviations ("two hundred dollars", "seven p.m.").
 - Fix typos, split run-ons, emphasis with short words and periods ("I. Wonder. Why.").
 - Drop TL;DR and "Edit:" replies.
@@ -66,7 +67,7 @@ Order: story 1 hook, then multi intro, then story 1. Each later story: lead-in l
 
 - **Gameplay:** muted. Scan every new recording for capture freezes before editing (`scripts/qc_scan.sh`). Cut menus, loads, pauses, freezes, crash resets. Never reuse a clip across videos. Jumps in footage get a Cross Dissolve (15f, 24f for a game mode change). A freeze cut can get a static "lag*" text for about 1s.
 - **Title card:** MG asset "Reddit title card (frosted)" (`8dd33cc489`), plain fade, set the title via `propertyOverrides.title`. Put a Gaussian Blur (radius 50) on the gameplay under the card with a rectangle mask and opacity keyframes so it fades with the card. Hide caption cards under the title card (`edit_captions delete_cards`, which hides).
-- **Captions:** transcribe the voice track, then caption template `CaptionPop.jsx` (project workspace `caption-snap/`): Montserrat Black, white, black outline, word turns #4DA8FF with a pop, max 2 lines, low under the car (long-form) and clear of the speedometer. Read every card with `read_captions words:true` and fix ASR mistakes with `set_card_text` / `merge_cards` (example: "CamperTime" split into "campertime" + "Um"). Keep the last caption up through every break in the voice: extend each card to the start of the next one (`set_card_timing`). Changing a voice clip's speed resets this, so do it last and check again after any speed change.
+- **Captions:** transcribe the voice track, then caption template `CaptionPop.jsx` (project workspace `caption-snap/`): Montserrat Black, white, black outline, word turns #4DA8FF with a pop, max 2 lines, low under the car (long-form) and clear of the speedometer. Read every card with `read_captions words:true` and fix ASR mistakes with `set_card_text` / `merge_cards` (example: "CamperTime" split into "campertime" + "Um"). Keep the last caption up through every break in the voice: extend each card to the start of the next one (`set_card_timing`). Adding, moving or speeding up clips can reset this, so do it last and check again after any timeline edit.
 - **Music:** one CC0 track looped, new for each video (never reuse a track from an earlier video), about 13 to 15 dB under the voice, light guitar lofi or groovy. Not piano-led or eerie. Skip quiet intros. Fade in 45f, out 60f.
 - **Outro:** `channel_outro.wav` right after the last story, then 10s of gameplay with Gaussian Blur radius 250 (fades in) for the YouTube end screen.
 

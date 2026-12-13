@@ -4,7 +4,7 @@ Read this first. Only current rules and what's next. Update it when a decision c
 
 `[management]` How-to for the whole process (apps, tools, settings, scripts): `skills/ultra-production-reddit-video/SKILL.md`. Copy that folder into `~/.claude/skills/` to use it as a skill. Update it and its "Last changed" date whenever the process changes.
 
-_Last updated: 2026-12-11_
+_Last updated: 2026-12-12_
 
 ## Channel format
 - Reddit story narration (mostly r/TalesFromTheFrontDesk) over muted gameplay (Dirt Rally).
@@ -41,6 +41,7 @@ _Last updated: 2026-12-11_
 - `[management]` Rotate the lead-ins between later stories: "Next up.", "Next story is...", "This one is...". Put the lead-in, title and story in one voice take.
 - `[management]` When a story is told by a woman, say so once in a few plain words before it starts ("This first one is from the wife's side."). Keep it quick and don't make a thing of it.
 - `[management]` Say a "/" in the post as the word "slash" ("pregnant/postpartum" is "pregnant slash postpartum"). Never swap it for "and" or "or".
+- `[management]` Keep age and gender tags from the post title, they are uniquely Reddit. The card shows them as posted ("34F"); the script spells them out so Kyle says them: "My wife, thirty four F, has been cheating on me, thirty four M".
 - Spell out numbers, money and abbreviations ("two hundred dollars", "seven p.m.", "Do Not Disturb", "general manager").
 - Fix typos. Split run-on sentences. Emphasis via short words with periods ("I. Wonder. Why.").
 - Drop the TL;DR and any "Edit:" replies to Reddit comments.
