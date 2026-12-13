@@ -38,6 +38,8 @@ _Last updated: 2026-12-11_
 - Each story `.md` has `## Original` (OP's raw post) and `## Cartesia version` (the TTS script).
 - Rewrite from the Original. Stay true to OP's voice, jokes and phrasing.
 - No dashes, bullet markers, markdown, asterisks or parentheses. Use periods, commas or ellipses for pauses.
+- `[management]` Rotate the lead-ins between later stories: "Next up.", "Next story is...", "This one is...". Put the lead-in, title and story in one voice take.
+- `[management]` When a story is told by a woman, say so once in a few plain words before it starts ("This first one is from the wife's side."). Keep it quick and don't make a thing of it.
 - `[management]` Say a "/" in the post as the word "slash" ("pregnant/postpartum" is "pregnant slash postpartum"). Never swap it for "and" or "or".
 - Spell out numbers, money and abbreviations ("two hundred dollars", "seven p.m.", "Do Not Disturb", "general manager").
 - Fix typos. Split run-on sentences. Emphasis via short words with periods ("I. Wonder. Why.").

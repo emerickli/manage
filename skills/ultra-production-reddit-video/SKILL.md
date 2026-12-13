@@ -45,6 +45,8 @@ Work folder: one per video (video 1 `~/Desktop/reddit_sample`, video 2 `~/Deskto
 Edit `## Cartesia version` by hand, from the Original:
 - First line is the cleaned title. Keep OP's voice, jokes and phrasing.
 - No dashes, bullets, markdown, asterisks or parentheses. Pauses with periods, commas or ellipses.
+- Rotate the lead-ins between later stories: "Next up.", "Next story is...", "This one is...". Put the lead-in, title and story in one voice take.
+- When a story is told by a woman, say so once in a few plain words before it starts ("This first one is from the wife's side."). Keep it quick and don't make a thing of it.
 - Say a "/" in the post as the word "slash" ("pregnant/postpartum" is "pregnant slash postpartum"). Never swap it for "and" or "or".
 - Spell out numbers, money, times and abbreviations ("two hundred dollars", "seven p.m.").
 - Fix typos, split run-ons, emphasis with short words and periods ("I. Wonder. Why.").
@@ -54,7 +56,7 @@ Edit `## Cartesia version` by hand, from the Original:
 
 `scripts/cartesia_tts.sh <text-file> <out.wav>` (Kyle `c961b81c-a935-4c17-bfb3-ba2239de8c2f`, sonic-3.6, WAV 44.1 kHz, speed 0.8, volume 1.0, emotion angry).
 - Files: `reddit_<id>_hook.wav` (first line), `reddit_<id>_narration.wav`. Old takes get `_OLD`, raw combined takes `_RAW`.
-- Generate a new multi-story channel intro and two new lead-in lines (alternate them between stories) for every video; never reuse ones from an earlier video. Only `channel_outro.wav` is reused.
+- Generate a new multi-story channel intro and new lead-in lines (rotation in step 2) for every video; never reuse ones from an earlier video. Only `channel_outro.wav` is reused.
 - Run STT on each take and compare with the script; regenerate lines that are misread.
 - Join pieces with `sox` (use `--ignore-length` on Cartesia files).
 
