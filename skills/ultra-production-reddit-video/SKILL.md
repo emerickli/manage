@@ -74,7 +74,7 @@ Order: story 1 hook, then multi intro, then story 1. Each later story: lead-in l
 
 ## 5. Shorts (vertical 1080x1920, 30fps timeline)
 
-1. **Split** a story into parts under 3 minutes at a cliffhanger line. Part 1 = narration from the start (it already starts with the hook/title) + 0.4s silence + "Follow for part two." Part 2 = the title line (same as part 1) + narration from the split + 0.4s silence + "Follow for more stories like this." No recap.
+1. **Split** a story into parts under 3 minutes at a cliffhanger line. Part 1 = narration from the start (it already starts with the hook/title) + 0.4s silence + "Follow for part two." Part 2 = the title line (same as part 1) + narration from the split + 0.4s silence + "Watch the full video on my channel." (reuse `cta_fullvideo_fast140.wav`). No recap. A story that fits in one Short gets the same ending.
 2. **Speed up:** `ffmpeg -i in.wav -af "asetrate=44100*1.25,aresample=44100,atempo=<speed/1.25>" out.wav`. Pitch stays 1.25x. Aim for about 250 to 265 words per minute overall: 1.28x for a narration made at speed 1.0, 1.4x for one made at 0.8 to 0.9. Drop the long-form lead-in ("This one is"), and for a woman narrator add a short "This one's from the wife's side." after the title in part 1.
 3. **New timeline per part** ("Short: <name> part N"). Gameplay center-crop fill: `left -1167, top 0, width 3413, height 1920`. Reuse already-clean footage ranges.
 4. **Title card** scaled to 1728x972 at left -324, top 214, `glassOpacity 0.62`, ending as the spoken title ends (about 104 to 128 frames), with the frost blur mask (center 0.5/0.36458, size 0.93333x0.225, corner_radius 32, feather 1; send the full mask shape) and opacity keyframes matching the card.
